@@ -99,7 +99,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get flashbackOnThisDay => '在这一天';
+  String get flashbackOnThisDay => '那年今日';
 
   @override
   String get pageGalleryTitle => '迹忆';
@@ -185,7 +185,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String chartOverTimeTitle(Object tag) {
-    return '$tag 起伏';
+    return '$tag 趋势';
   }
 
   @override
@@ -277,8 +277,8 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '字',
-      one: '字',
+      other: '字数',
+      one: '字数',
     );
     return '$_temp0';
   }
@@ -301,7 +301,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsWritingTitle => '写作';
 
   @override
-  String get statsWordsPerLogTitle => '每篇日迹字数';
+  String get statsWordsPerLogTitle => '日迹平均字数';
 
   @override
   String get statsLongestLogTitle => '最长日迹';
@@ -358,7 +358,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errorExternalStorageAccessDescription =>
-      '如果您正在使用网络存储，请确保服务在线且您具有网络访问权限。\n\n否则，该应用程序可能已失去对外部文件夹的权限。请转到设置，然后重新选择外部文件夹以授予访问权限。\n\n警告，在恢复对外部存储位置的访问之前，更改将不会同步！';
+      '如果您正在使用网络存储，请确保相关服务在线且网络连接正常。\n如果您正在使用本地存储，应用可能已失去对外部文件夹的访问权限。请前往设置，重新选择外部文件夹以授予访问权限。\n警告：在恢复对外部存储位置的访问权限之前，更改将无法同步！';
 
   @override
   String get errorExternalStorageAccessContinue => '继续使用本地数据库';
@@ -396,7 +396,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteLogTitle => '删除日迹';
 
   @override
-  String get deleteLogDescription => '您确定要删除该条日迹吗？';
+  String get deleteLogDescription => '您确定要删除这篇日迹吗？';
 
   @override
   String get deletePhotoTitle => '删除图片';
@@ -519,7 +519,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDailyReminderTitle => '每日提醒';
 
   @override
-  String get settingsOnThisDayDescription => '重温过去的记忆';
+  String get settingsOnThisDayDescription => '重温过去的迹忆';
 
   @override
   String get settingsDailyReminderDescription => '每天一次温和的提醒';
@@ -534,17 +534,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsFixedReminderTimeDescription => '选择一个固定的提醒时间';
 
   @override
-  String get settingsExactAlarmsTitle => 'Allow exact alarms?';
+  String get settingsExactAlarmsTitle => '允许闹钟和提醒权限？';
 
   @override
-  String get settingsExactAlarmsDescription =>
-      'Alarms may be delayed by several minutes unless you allow exact alarms.';
+  String get settingsExactAlarmsDescription => '如果不允许闹钟和提醒权限，闹钟可能会延迟几分钟。';
 
   @override
   String get settingsAlwaysSendReminderTitle => '总是发送提醒';
 
   @override
-  String get settingsAlwaysSendReminderDescription => '即使日志已经开始，也发送提醒';
+  String get settingsAlwaysSendReminderDescription => '即使已开始撰写日迹，仍发送提醒';
 
   @override
   String get settingsCustomizeNotificationTitle => '自定义通知';
@@ -686,11 +685,11 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: ' 它被用于 $count 条记录中。',
-      one: ' 它被用于 1 条记录中。',
+      other: ' 有 $count 篇日迹正在使用它。',
+      one: ' 有 1 篇日迹正在使用它。',
       zero: '',
     );
-    return '删除「$name」？$_temp0';
+    return '删除“$name”？$_temp0';
   }
 
   @override
@@ -726,41 +725,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noTagsFilterLabel => '无标签';
 
   @override
-  String get clearFilter => 'Clear';
+  String get clearFilter => '清除';
 
   @override
   String showLogsCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Show $count logs',
-      one: 'Show $count log',
+      other: '显示 $count 篇日迹',
+      one: '显示 $count 篇日迹',
     );
     return '$_temp0';
   }
 
   @override
-  String get filterPillAttachments => 'Attachments';
+  String get filterPillAttachments => '附件';
 
   @override
-  String get filterPillKeywords => 'Keywords';
+  String get filterPillKeywords => '关键词';
 
   @override
-  String get noMoodFilterLabel => 'No Mood';
+  String get noMoodFilterLabel => '无心情';
 
   @override
-  String get noAttachmentsFilterLabel => 'No Attachments';
+  String get noAttachmentsFilterLabel => '无附件';
 
   @override
-  String get noTextFilterLabel => 'No Text';
+  String get noTextFilterLabel => '无文本';
 
   @override
   String partialMatchCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count partial matches',
-      one: '$count partial match',
+      other: '$count 个部分匹配',
+      one: '$count 个部分匹配',
     );
     return '$_temp0';
   }
@@ -770,8 +769,8 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count tags',
-      one: '$count tag',
+      other: '$count 个标签',
+      one: '$count 个标签',
     );
     return '$_temp0';
   }
@@ -781,34 +780,34 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Last $count months',
-      one: 'Last month',
+      other: '最近 $count 个月',
+      one: '上个月',
     );
     return '$_temp0';
   }
 
   @override
-  String get dateFilterCustomRange => 'Custom range';
+  String get dateFilterCustomRange => '自定义范围';
 
   @override
-  String get keywordFilterHint => 'Add a keyword…';
+  String get keywordFilterHint => '添加关键词…';
 
   @override
-  String get keywordFilterMatchAll => 'All keywords';
+  String get keywordFilterMatchAll => '所有关键词';
 
   @override
-  String get keywordFilterMatchAny => 'Any keyword';
+  String get keywordFilterMatchAny => '任意关键词';
 
   @override
-  String get keywordFilterMatchCase => 'Match case';
+  String get keywordFilterMatchCase => '区分大小写';
 
   @override
   String keywordCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count keywords',
-      one: '$count keyword',
+      other: '$count 个关键词',
+      one: '$count 个关键词',
     );
     return '$_temp0';
   }
@@ -1096,6 +1095,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get formatDaylio => 'Daylio';
 
   @override
+  String get formatDayOne => 'Day One';
+
+  @override
   String get formatDiarium => 'Diarium';
 
   @override
@@ -1170,8 +1172,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSecurityPasswordsDoNotMatch => '密码不相符';
 
   @override
-  String get settingsSecurityPasswordWarning =>
-      'If you forget it, you won\'t be able to open Daily You.';
+  String get settingsSecurityPasswordWarning => '如果你忘记了密码，你将无法打开 Daily You。';
 
   @override
   String get requiredPrompt => '请输入密码';
@@ -1205,6 +1206,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsConsiderSupporting => '考虑支持';
+
+  @override
+  String get supportBannerOpenSourceTitle => 'Daily You 是开源的';
+
+  @override
+  String get supportBannerFeedbackPrompt => '留下你的意见';
 
   @override
   String get imagesTitle => '图像';
@@ -1266,47 +1273,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recorderErrorDescription => '录制音频失败！';
 
   @override
-  String get gallerySelectAll => 'Select all';
+  String get gallerySelectAll => '全选';
 
   @override
-  String get gallerySelectAction => 'Select';
+  String get gallerySelectAction => '选择';
 
   @override
-  String get galleryOpenAction => 'Open';
+  String get galleryOpenAction => '打开';
 
   @override
   String deleteLogsMessage(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Delete $count logs? Their attachments are removed with them.',
-      one: 'Delete $count log? Its attachments are removed with it.',
+      other: '删除 $count 篇日迹？其附件也将一并删除。',
+      one: '删除 $count 篇日迹？其附件也将一并删除。',
     );
     return '$_temp0';
   }
 
   @override
-  String get newLogAction => 'New Log';
+  String get newLogAction => '新日迹';
 
   @override
-  String get removeTagsTitle => 'Remove Tags';
+  String get removeTagsTitle => '移除标签';
 
   @override
-  String get discardChangesTitle => 'Discard changes?';
+  String get discardChangesTitle => '放弃更改？';
 
   @override
-  String get discardChangesDescription => 'Your changes will be lost.';
+  String get discardChangesDescription => '您的更改将会丢失。';
 
   @override
-  String get applyButtonLabel => 'Apply';
+  String get applyButtonLabel => '应用';
 
   @override
   String addTagsConfirmMessage(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Add the chosen tags to $count logs?',
-      one: 'Add the chosen tags to $count log?',
+      other: '将所选标签添加到 $count 篇日迹？',
+      one: '将所选标签添加到 $count 篇日迹？',
     );
     return '$_temp0';
   }
@@ -1316,8 +1323,8 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Remove the chosen tags from $count logs?',
-      one: 'Remove the chosen tags from $count log?',
+      other: '从 $count 篇日迹中移除所选标签？',
+      one: '从 $count 篇日迹中移除所选标签？',
     );
     return '$_temp0';
   }
@@ -1327,58 +1334,56 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Also select $count partial matches?',
-      one: 'Also select $count partial match?',
+      other: '是否也选择 $count 个部分匹配？',
+      one: '是否也选择 $count 个部分匹配？',
     );
     return '$_temp0';
   }
 
   @override
-  String get selectExactMatchesOnly => 'Exact only';
+  String get selectExactMatchesOnly => '仅精确匹配';
 
   @override
-  String get selectIncludingPartialMatches => 'Include';
+  String get selectIncludingPartialMatches => '包含';
 
   @override
-  String get onboardingSkip => 'Skip';
+  String get onboardingSkip => '跳过';
 
   @override
-  String get onboardingContinue => 'Continue';
+  String get onboardingContinue => '继续';
 
   @override
-  String get onboardingFinish => 'Start journaling';
+  String get onboardingFinish => '开始写日迹';
 
   @override
-  String get onboardingImportTitle => 'Coming from another app?';
+  String get onboardingImportTitle => '用过其他日记 App？';
 
   @override
-  String get onboardingImportDescription =>
-      'Bring your existing logs, or start fresh.';
+  String get onboardingImportDescription => '导入你现有的日记，或从零开始。';
 
   @override
-  String get onboardingStorageNote => 'You can change these later in Settings.';
+  String get onboardingStorageNote => '你之后可以在设置中更改这些选项。';
 
   @override
-  String get onboardingWelcomeTitle => 'Welcome to Daily You';
+  String get onboardingWelcomeTitle => '欢迎来到 Daily You';
 
   @override
-  String get onboardingWelcomeDescription => 'Every day is worth remembering.';
+  String get onboardingWelcomeDescription => '每一天都值得留下痕迹。';
 
   @override
-  String get onboardingRemindersTitle => 'Make it a habit';
+  String get onboardingRemindersTitle => '养成习惯';
 
   @override
-  String get onboardingStorageTitle => 'Keep your logs safe';
+  String get onboardingStorageTitle => '保护好你的日迹';
 
   @override
-  String get onboardingRestore => 'Restore from a backup';
+  String get onboardingRestore => '从备份恢复';
 
   @override
-  String get onboardingMoodsCustomize => 'Customize moods';
+  String get onboardingMoodsCustomize => '自定义心情';
 
   @override
-  String get onboardingRemindersDescription =>
-      'Set random or scheduled reminders to capture your day.';
+  String get onboardingRemindersDescription => '设置随机或定时提醒，记录你的一天。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1566,6 +1571,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String chartInfluencesTitle(Object tag) {
+    return '影響因素 $tag';
+  }
+
+  @override
   String get chartGroupingLabel => '群組';
 
   @override
@@ -1622,6 +1632,108 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String streakDayLabel(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '連續天數',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsLogsLabel(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '紀錄',
+      one: '紀錄',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsWordsLabel(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '字數',
+      one: '字數',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsDaysLabel(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '天數',
+      one: '天數',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsLongestStreakTitle => '最長連續天數';
+
+  @override
+  String get statsWritingTitle => '寫作';
+
+  @override
+  String get statsWordsPerLogTitle => '平均紀錄字數';
+
+  @override
+  String get statsLongestLogTitle => '最長的紀錄';
+
+  @override
+  String statsMostActiveTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '最活躍的日子',
+      one: '最活躍的一天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsDaysOfRange(int written, int total) {
+    final intl.NumberFormat writtenNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String writtenString = writtenNumberFormat.format(written);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$totalString 天',
+      one: '$totalString 天',
+    );
+    return '$writtenString of $_temp0';
+  }
+
+  @override
+  String get statsAverageTitle => '平均';
+
+  @override
+  String get statsHighestTitle => '最高';
+
+  @override
+  String get statsLowestTitle => '最低';
+
+  @override
+  String get statsDaysLoggedTitle => '已記錄天數';
+
+  @override
+  String get statsOfDaysLabel => '天數占比';
+
+  @override
+  String get statsCustomizeTitle => '自訂';
 
   @override
   String get errorExternalStorageAccessTitle => '無法存取外部儲存裝置';
@@ -1784,7 +1896,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsNotificationsPermissionsPrompt =>
-      '為了在隨機或您設定的時間發送提醒，系統將請求「排程鬧鐘」權限。';
+      '為了在隨機或您設定的時間發送提醒，系統將請求「定時鬧鐘」權限。';
 
   @override
   String get settingsDailyReminderTitle => '每日提醒';
@@ -1803,6 +1915,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsFixedReminderTimeDescription => '選擇一個固定的時間來設置提醒';
+
+  @override
+  String get settingsExactAlarmsTitle => '允許鬧鐘與提醒權限？';
+
+  @override
+  String get settingsExactAlarmsDescription => '除非您允許鬧鐘與提醒權限，否則鬧鐘可能會延遲幾分鐘。';
 
   @override
   String get settingsAlwaysSendReminderTitle => '總是發送提醒';
@@ -1987,7 +2105,100 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get clearAllFilters => '清除全部';
 
   @override
-  String get noTagsFilterLabel => '無標籤';
+  String get noTagsFilterLabel => '沒有標籤';
+
+  @override
+  String get clearFilter => '清除';
+
+  @override
+  String showLogsCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count 則紀錄',
+      one: 'Show $count 則紀錄',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filterPillAttachments => '附件';
+
+  @override
+  String get filterPillKeywords => '關鍵字';
+
+  @override
+  String get noMoodFilterLabel => '沒有心情';
+
+  @override
+  String get noAttachmentsFilterLabel => '沒有附件';
+
+  @override
+  String get noTextFilterLabel => '沒有文字';
+
+  @override
+  String partialMatchCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 部分符合',
+      one: '$count 部分符合',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tagCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個標籤',
+      one: '$count 個標籤',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateFilterLastMonths(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '最近 $count 個月',
+      one: '上個月',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dateFilterCustomRange => '自訂區間';
+
+  @override
+  String get keywordFilterHint => '新增關鍵字…';
+
+  @override
+  String get keywordFilterMatchAll => '所有關鍵字';
+
+  @override
+  String get keywordFilterMatchAny => '任何關鍵字';
+
+  @override
+  String get keywordFilterMatchCase => '區分大小寫';
+
+  @override
+  String keywordCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個關鍵字',
+      one: '$count 個關鍵字',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateFilterRange(String start, String end) {
+    return '$start – $end';
+  }
 
   @override
   String get addTagsTitle => '新增標籤';
@@ -2008,10 +2219,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tagEnergyName => '能量';
 
   @override
+  String get tagCategoryPeopleName => '人物';
+
+  @override
   String get tagCategoryActivitiesName => '活動';
 
   @override
-  String get tagExerciseName => '鍛煉';
+  String get tagExerciseName => '運動';
 
   @override
   String get tagSocializingName => '社交';
@@ -2264,6 +2478,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get formatMarkdown => 'Markdown';
 
   @override
+  String get formatCsv => 'CSV';
+
+  @override
+  String get formatJson => 'JSON';
+
+  @override
   String get settingsDeleteAllLogsTitle => '刪除所有紀錄';
 
   @override
@@ -2314,6 +2534,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsSecurityPasswordsDoNotMatch => '密碼不相符';
 
   @override
+  String get settingsSecurityPasswordWarning => '如果你忘記了，就無法打開 Daily You。';
+
+  @override
   String get requiredPrompt => '必填';
 
   @override
@@ -2345,6 +2568,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsConsiderSupporting => '考慮支持';
+
+  @override
+  String get supportBannerOpenSourceTitle => 'Daily You 是開源的';
+
+  @override
+  String get supportBannerFeedbackPrompt => '分享您的回饋';
 
   @override
   String get imagesTitle => '影像';
@@ -2404,4 +2633,117 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get recorderErrorDescription => '錄音失敗！';
+
+  @override
+  String get gallerySelectAll => '全選';
+
+  @override
+  String get gallerySelectAction => '選擇';
+
+  @override
+  String get galleryOpenAction => '打開';
+
+  @override
+  String deleteLogsMessage(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '刪除 $count 筆紀錄？其附件也將一併刪除。',
+      one: '刪除 $count 筆紀錄？其附件也將一併刪除。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newLogAction => '新紀錄';
+
+  @override
+  String get removeTagsTitle => '刪除標籤';
+
+  @override
+  String get discardChangesTitle => '要捨棄變更嗎？';
+
+  @override
+  String get discardChangesDescription => '您的變更將會遺失。';
+
+  @override
+  String get applyButtonLabel => '應用';
+
+  @override
+  String addTagsConfirmMessage(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '要將選取的標籤加入 $count 筆紀錄嗎？',
+      one: '要將選取的標籤加入 $count 筆紀錄嗎？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String removeTagsConfirmMessage(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '要從 $count 筆紀錄中移除所選標籤嗎？',
+      one: '要從 $count 筆紀錄中移除所選標籤嗎？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selectPartialMatchesMessage(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '也要選取 $count 個部分符合項目嗎？',
+      one: '也要選取 $count 個部分符合項目嗎？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selectExactMatchesOnly => '僅完全符合';
+
+  @override
+  String get selectIncludingPartialMatches => '包含';
+
+  @override
+  String get onboardingSkip => '跳過';
+
+  @override
+  String get onboardingContinue => '繼續';
+
+  @override
+  String get onboardingFinish => '開始記錄';
+
+  @override
+  String get onboardingImportTitle => '來自其他應用程式？';
+
+  @override
+  String get onboardingImportDescription => '匯入你現有的紀錄，或重新開始。';
+
+  @override
+  String get onboardingStorageNote => '您可以稍後於設定中更改。';
+
+  @override
+  String get onboardingWelcomeTitle => '歡迎來到 Daily You';
+
+  @override
+  String get onboardingWelcomeDescription => '每一天都值得被記住。';
+
+  @override
+  String get onboardingRemindersTitle => '養成習慣';
+
+  @override
+  String get onboardingStorageTitle => '保護您的紀錄安全';
+
+  @override
+  String get onboardingRestore => '從備份還原';
+
+  @override
+  String get onboardingMoodsCustomize => '自訂心情';
+
+  @override
+  String get onboardingRemindersDescription => '設定隨機或排程提醒，記錄你的一天。';
 }
