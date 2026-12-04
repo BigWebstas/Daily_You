@@ -1,0 +1,49 @@
+name: Attach macOS build
+
+# Builds the macOS app from an existing release tag and uploads the zip to that
+# release, without re-running the rest of release.yml (and its store pushes).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag, e.g. v3.11.1"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-attach:
+    runs-on: macos-15-intel
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - run: flutter pub get
+
+      - run: flutter build macos --release
+
+      - name: Show app architectures
+        run: lipo -archs build/macos/Build/Products/Release/daily_you.app/Contents/MacOS/daily_you
+
+      - name: Zip app bundle
+        run: |
+          cd build/macos/Build/Products/Release
+          zip -r "DailyYou-${TAG#v}-macos.zip" daily_you.app
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$TAG" \
+            --repo "${{ github.repository }}" \
+            --clobber \
+            "build/macos/Build/Products/Release/DailyYou-${TAG#v}-macos.zip"
