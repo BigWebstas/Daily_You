@@ -5,14 +5,16 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/storage/file_store.dart';
+import 'package:daily_you/widgets/permission_denied_dialog.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:saf_transfer/saf_transfer.dart';
 import 'package:saf_util/saf_util.dart';
-import 'package:shared_storage/shared_storage.dart' as saf;
 
 class PickedFile {
   const PickedFile(this.uri, {String? displayName, this.sizeBytes})
@@ -26,7 +28,7 @@ class PickedFile {
 
   Future<Uint8List?> readBytes() async {
     if (Platform.isAndroid) {
-      return saf.getDocumentContent(Uri.parse(uri));
+      return SafTransfer.readFromExternalLocation(uri);
     }
     final file = File(uri);
     return await file.exists() ? file.readAsBytes() : null;
@@ -86,8 +88,15 @@ class StoragePicker {
     return status.isGranted;
   }
 
-  static Future<PickedDirectory?> pickDirectoryWithAccess() async {
-    if (!await requestStoragePermission()) return null;
+  static Future<PickedDirectory?> pickDirectoryWithAccess(
+      BuildContext context) async {
+    if (!await requestStoragePermission()) {
+      if (context.mounted) {
+        await showPermissionDeniedDialog(context,
+            message: AppLocalizations.of(context)!.storagePermissionDenied);
+      }
+      return null;
+    }
     return pickDirectory();
   }
 
