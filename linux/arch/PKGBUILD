@@ -8,7 +8,7 @@
 pkgname=daily-you-bin
 pkgver=3.4.3
 pkgrel=1
-pkgdesc="Every day is worth remembering... (mood tracking, journaling)"
+pkgdesc="Community fork of Daily You by Demizo (mood tracking, journaling); not the official app"
 arch=('x86_64')
 url="https://github.com/BigWebstas/Daily_You"
 license=('GPL3')

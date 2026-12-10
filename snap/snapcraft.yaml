@@ -10,6 +10,9 @@ summary: Every day is worth remembering...
 description: |
   A journaling app for tracking your mood, daily logs, photo memories,
   and Markdown notes.
+
+  Community fork of Daily You by Demizo
+  (https://github.com/Demizo/Daily_You); not the official app.
 grade: stable
 confinement: strict
 license: GPL-3.0-only

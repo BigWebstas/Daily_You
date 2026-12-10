@@ -11,7 +11,8 @@
 #ifndef MyAppVersion
   #define MyAppVersion "3.0.0"
 #endif
-#define MyAppPublisher "Demizo"
+; Community build of Daily You by Demizo (not the official app).
+#define MyAppPublisher "Demizo (community build by BigWebstas)"
 #define MyAppURL "https://github.com/Demizo/Daily_You"
 #define MyAppExeName "daily_you.exe"
 
@@ -26,8 +27,8 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
-AppSupportURL={#MyAppURL}/issues
-AppUpdatesURL={#MyAppURL}/releases
+AppSupportURL=https://github.com/BigWebstas/Daily_You/issues
+AppUpdatesURL=https://github.com/BigWebstas/Daily_You/releases
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes

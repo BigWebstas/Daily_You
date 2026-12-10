@@ -40,6 +40,14 @@ class AboutSettings extends StatelessWidget {
             onTap: () =>
                 _open(Uri.https("github.com", "/Demizo/Daily_You/issues")),
           ),
+          // Fork-only: desktop packages are built by this community fork.
+          SettingsActionRow(
+            icon: Icons.call_split_rounded,
+            title: "Community fork of Daily You by Demizo",
+            subtitle: "Packaging issues: github.com/BigWebstas/Daily_You/issues",
+            onTap: () =>
+                _open(Uri.https("github.com", "/BigWebstas/Daily_You/issues")),
+          ),
         ]),
         SegmentedGroup(children: [
           SettingsActionRow(

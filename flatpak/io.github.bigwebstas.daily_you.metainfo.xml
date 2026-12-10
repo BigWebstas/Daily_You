@@ -10,6 +10,10 @@
       A journaling app for tracking your mood, daily logs, photo memories,
       and Markdown notes.
     </p>
+    <p>
+      Community fork of Daily You by Demizo (https://github.com/Demizo/Daily_You);
+      not the official app.
+    </p>
   </description>
   <launchable type="desktop-id">io.github.bigwebstas.daily_you.desktop</launchable>
   <url type="homepage">https://github.com/BigWebstas/Daily_You</url>
