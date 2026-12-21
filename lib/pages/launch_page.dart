@@ -10,11 +10,13 @@ import 'package:daily_you/database/app_database.dart';
 import 'package:daily_you/database/attachment_storage.dart';
 import 'package:daily_you/device_info_service.dart';
 import 'package:daily_you/launch_intent.dart';
+import 'package:daily_you/record_mood_widget_sync.dart';
 import 'package:daily_you/main.dart';
 import 'package:daily_you/pages/onboarding/onboarding_page.dart';
 import 'package:daily_you/utils/auto_backup_schedule.dart';
 import 'package:daily_you/utils/backup_restore_utils.dart';
 import 'package:daily_you/utils/onboarding_status.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/auth_popup.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,11 +70,11 @@ class _LaunchPageState extends State<LaunchPage> {
     final QuickActions quickActions = const QuickActions();
     await quickActions.initialize((shortcutType) {
       if (shortcutType == 'action_log_today') {
-        DeviceInfoService().launchIntent = LaunchIntent.logToday();
+        DeviceInfoService().launchIntent.value = LaunchIntent.logToday();
       } else if (shortcutType == 'action_take_photo') {
-        DeviceInfoService().launchIntent = LaunchIntent.takePhoto();
+        DeviceInfoService().launchIntent.value = LaunchIntent.takePhoto();
       } else if (shortcutType == 'action_take_video') {
-        DeviceInfoService().launchIntent = LaunchIntent.takeVideo();
+        DeviceInfoService().launchIntent.value = LaunchIntent.takeVideo();
       }
     });
 
@@ -160,6 +162,7 @@ class _LaunchPageState extends State<LaunchPage> {
     }
 
     if (initialized) {
+      unawaited(RecordMoodWidgetSync.sync());
       await _migrateImagesFromExternalStorage();
       if (AttachmentStorage.instance.usingExternalLocation()) {
         if (!await AttachmentStorage.instance.hasExternalLocationPermission()) {
@@ -209,7 +212,7 @@ class _LaunchPageState extends State<LaunchPage> {
     if (!configProvider.get(Settings.autoBackupEnabled)) return;
 
     final overdue = autoBackupIsOverdue(
-      now: DateTime.now(),
+      now: WallClock.now(),
       lastRun: DateTime.tryParse(configProvider.get(Settings.lastAutoBackup)),
       interval: AutoBackupInterval.fromKey(
           configProvider.get(Settings.autoBackupInterval)),
@@ -249,6 +252,7 @@ class _LaunchPageState extends State<LaunchPage> {
   Future _forceLocalDatabase() async {
     try {
       await AppDatabase.instance.init(forceWithoutSync: true);
+      unawaited(RecordMoodWidgetSync.sync());
       await _nextPage();
     } catch (error, stackTrace) {
       _logger.severe(

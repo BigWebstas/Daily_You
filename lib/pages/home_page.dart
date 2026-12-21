@@ -14,9 +14,12 @@ import 'package:daily_you/models/attachment.dart';
 import 'package:daily_you/notification_manager.dart';
 import 'package:daily_you/providers/entries_provider.dart';
 import 'package:daily_you/providers/entry_attachments_provider.dart';
+import 'package:daily_you/providers/today_provider.dart';
+import 'package:record_mood/record_mood.dart';
 import 'package:daily_you/pages/share_page.dart';
 import 'package:share_receiver/share_receiver.dart';
 import 'package:daily_you/time_manager.dart';
+import 'package:daily_you/utils/wall_clock.dart';
 import 'package:daily_you/widgets/expressive_carousel.dart';
 import 'package:daily_you/widgets/entry_attachment_actions.dart';
 import 'package:daily_you/widgets/expressive_fab_menu.dart';
@@ -47,6 +50,7 @@ class _HomePageState extends State<HomePage>
   bool firstLoad = true;
   final ScrollController _scrollController = ScrollController();
   StreamSubscription<SharePayload>? _shareSubscription;
+  StreamSubscription<RecordMoodTap>? _recordMoodSubscription;
 
   @override
   bool get wantKeepAlive => true;
@@ -54,32 +58,42 @@ class _HomePageState extends State<HomePage>
   @override
   void initState() {
     super.initState();
-    _checkForLaunchIntent();
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => _checkForLaunchIntent());
+    DeviceInfoService().launchIntent.addListener(_checkForLaunchIntent);
     _checkForNotificationLaunch();
     _listenForShares();
+    _listenForRecordMoodTaps();
   }
 
   @override
   void dispose() {
+    DeviceInfoService().launchIntent.removeListener(_checkForLaunchIntent);
     _shareSubscription?.cancel();
+    _recordMoodSubscription?.cancel();
     _scrollController.dispose();
     super.dispose();
   }
 
   Future<void> _openWithCapture(Entry? entry, List<EntryAttachment> attachments,
       CameraCapture capture) async {
+    final createTime = entry == null ? WallClock.now() : null;
     await Navigator.of(context).push(MaterialPageRoute(
       allowSnapshotting: false,
       builder: (context) => AddEditEntryPage(
-          entry: entry, initialCapture: capture, attachments: attachments),
+          entry: entry,
+          createTime: createTime,
+          initialCapture: capture,
+          attachments: attachments),
     ));
   }
 
   Future<void> _addNewEntryForToday() async {
+    final createTime = WallClock.now();
     await Navigator.of(context).push(MaterialPageRoute(
       allowSnapshotting: false,
-      builder: (context) =>
-          AddEditEntryPage(entry: null, attachments: const []),
+      builder: (context) => AddEditEntryPage(
+          entry: null, createTime: createTime, attachments: const []),
     ));
   }
 
@@ -93,34 +107,35 @@ class _HomePageState extends State<HomePage>
   }
 
   Future<void> _addEntryForPickedDay() async {
+    final now = WallClock.now();
     final picked = await TimeManager.pickDate(
       context,
-      initialDate: DateTime.now(),
+      initialDate: now,
       firstDate: TimeManager.minEntryDate,
-      lastDate: DateTime.now(),
+      lastDate: now,
     );
     if (picked == null || !mounted) return;
-    final overrideDate = TimeManager.isToday(picked)
-        ? DateTime.now()
-        : TimeManager.currentTimeOnDifferentDate(picked);
+    final createTime = TimeManager.currentTimeOnDate(picked);
     await Navigator.of(context).push(MaterialPageRoute(
       allowSnapshotting: false,
       builder: (context) => AddEditEntryPage(
         entry: null,
         attachments: const [],
-        overrideCreateDate: overrideDate,
+        createTime: createTime,
       ),
     ));
   }
 
   Future _checkForLaunchIntent() async {
-    final intent = DeviceInfoService().launchIntent;
-    if (intent != null) {
-      Entry? todayEntry = EntriesProvider.instance.getEntryForToday();
+    final intent = DeviceInfoService().launchIntent.value;
+    if (intent != null && mounted) {
+      Entry? todayEntry =
+          EntriesProvider.instance.getEntryForDate(WallClock.now());
       List<EntryAttachment> todayAttachments = todayEntry != null
           ? EntryAttachmentsProvider.instance.getForEntry(todayEntry)
           : [];
-      DeviceInfoService().launchIntent = null;
+      DeviceInfoService().launchIntent.value = null;
+      Navigator.of(context).popUntil((route) => route.isFirst);
       if (intent is TakePhotoIntent) {
         await _openWithCapture(
             todayEntry, todayAttachments, CameraCapture.photo);
@@ -138,6 +153,42 @@ class _HomePageState extends State<HomePage>
   void _listenForShares() {
     if (!Platform.isAndroid) return;
     _shareSubscription = ShareReceiver.instance.shares.listen(_handleShare);
+  }
+
+  void _listenForRecordMoodTaps() {
+    if (!Platform.isAndroid) return;
+    _recordMoodSubscription =
+        RecordMood.instance.taps.listen(_handleRecordMoodTap);
+  }
+
+  Future<void> _handleRecordMoodTap(RecordMoodTap tap) async {
+    if (!mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    final mood = tap.mood;
+    if (mood == null) {
+      await _openTodayEntry();
+      return;
+    }
+    final createTime = WallClock.now();
+    await Navigator.of(context).push(MaterialPageRoute(
+      allowSnapshotting: false,
+      builder: (context) => AddEditEntryPage(
+        entry: null,
+        createTime: createTime,
+        initialMood: mood,
+      ),
+    ));
+  }
+
+  Future<void> _openTodayEntry() async {
+    final todayEntry =
+        EntriesProvider.instance.getEntryForDate(WallClock.now());
+    if (todayEntry == null) {
+      await _addNewEntryForToday();
+      return;
+    }
+    await _editEntry(
+        todayEntry, EntryAttachmentsProvider.instance.getForEntry(todayEntry));
   }
 
   Future<void> _handleShare(SharePayload payload) async {
@@ -185,28 +236,10 @@ class _HomePageState extends State<HomePage>
         final payload = launchDetails?.notificationResponse?.payload ?? '';
 
         if (notifId == 1) {
-          DateTime referenceDate = DateTime.tryParse(payload) ?? DateTime.now();
+          DateTime referenceDate =
+              DateTime.tryParse(payload) ?? WallClock.now();
           await NotificationManager.instance.dismissOnThisDayNotification();
           await _openOnThisDayTimeline(referenceDate);
-        } else if (notifId == 0) {
-          DateTime targetDate = DateTime.tryParse(payload) ?? DateTime.now();
-          Entry? entry = EntriesProvider.instance.getEntryForDate(targetDate);
-          List<EntryAttachment> entryAttachments = entry != null
-              ? EntryAttachmentsProvider.instance.getForEntry(entry)
-              : [];
-
-          if (!mounted) return;
-          await Navigator.of(context).push(
-            MaterialPageRoute(
-                allowSnapshotting: false,
-                builder: (context) => AddEditEntryPage(
-                      entry: entry,
-                      attachments: entryAttachments,
-                      overrideCreateDate: TimeManager.isToday(targetDate)
-                          ? DateTime.now()
-                          : TimeManager.currentTimeOnDifferentDate(targetDate),
-                    )),
-          );
         }
       }
     }
@@ -215,7 +248,7 @@ class _HomePageState extends State<HomePage>
   Future<void> _openFlashback(Flashback flashback) async {
     if (flashback.isMultiEntry && flashback.isOnThisDay) {
       await NotificationManager.instance.dismissOnThisDayNotification();
-      await _openOnThisDayTimeline(DateTime.now());
+      await _openOnThisDayTimeline(WallClock.now());
     } else if (flashback.isMultiEntry) {
       final flashbackEntryIds =
           flashback.entries.map((entry) => entry.id).toList();
@@ -269,7 +302,8 @@ class _HomePageState extends State<HomePage>
     final entryAttachmentsProvider =
         Provider.of<EntryAttachmentsProvider>(context);
 
-    Entry? todayEntry = entriesProvider.getEntryForToday();
+    final today = context.today;
+    Entry? todayEntry = entriesProvider.getEntryForDate(today);
     List<EntryAttachment> todayAttachments = todayEntry != null
         ? entryAttachmentsProvider.getForEntry(todayEntry)
         : [];
@@ -282,6 +316,7 @@ class _HomePageState extends State<HomePage>
       entryCount: entriesProvider.entries.length,
       lastDismissedIso:
           configProvider.get(Settings.lastDismissedSupportBannerDate),
+      now: today,
     );
 
     return Stack(alignment: Alignment.bottomCenter, children: [

@@ -1,7 +1,7 @@
 name: daily_you
 description: Every day is worth remembering...
 publish_to: 'none'
-version: 3.11.1+3011001
+version: 3.12.0+3012000
 
 environment:
   sdk: '>=3.0.0'
@@ -38,6 +38,8 @@ dependencies:
     path: packages/backup_crypto
   external_opener:
     path: packages/external_opener
+  record_mood:
+    path: packages/record_mood
   performance_hint:
     path: packages/performance_hint
   device_info_plus: ^13.3.0
