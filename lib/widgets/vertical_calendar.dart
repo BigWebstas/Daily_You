@@ -24,6 +24,7 @@ import 'package:daily_you/widgets/entry_day_cell.dart';
 import 'package:daily_you/widgets/hide_semantics_while_dragging.dart';
 import 'package:daily_you/widgets/snapshot_while_scrolling.dart';
 import 'package:daily_you/widgets/year_month_picker.dart';
+import 'package:daily_you/utils/surface_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -70,6 +71,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
   Map<int, ui.Image> _dayNumberCache = {};
   double? _lastDevicePixelRatio;
   double _lastWeekRowHeight = 0.0;
+  String? _lastFontFamily;
   Timer? _dayNumberRebakeTimer;
   int _cacheGeneration = 0;
 
@@ -156,6 +158,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
       text: TextSpan(
         text: text,
         style: TextStyle(
+          fontFamily: _lastFontFamily,
           fontSize: 18,
           color: Colors.white,
           shadows: [
@@ -356,8 +359,11 @@ class _VerticalCalendarState extends State<VerticalCalendar>
         }
 
         final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+        final fontFamily = DefaultTextStyle.of(context).style.fontFamily;
         if (_lastDevicePixelRatio != devicePixelRatio ||
-            _lastWeekRowHeight != _weekRowHeight) {
+            _lastWeekRowHeight != _weekRowHeight ||
+            _lastFontFamily != fontFamily) {
+          _lastFontFamily = fontFamily;
           _lastDevicePixelRatio = devicePixelRatio;
           _lastWeekRowHeight = _weekRowHeight;
           _scheduleDayNumberCache(devicePixelRatio);
@@ -480,7 +486,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
           child: Card(
             elevation: 1,
             margin: EdgeInsets.all(0),
-            color: Theme.of(context).colorScheme.primaryContainer,
+            color: SurfaceColors.of(context).toolbar,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(80))),
             child: Row(
@@ -574,8 +580,7 @@ class _VerticalCalendarState extends State<VerticalCalendar>
                     style: IconButton.styleFrom(
                         elevation: 1,
                         shadowColor: theme.shadowColor,
-                        backgroundColor:
-                            Theme.of(context).colorScheme.primaryContainer),
+                        backgroundColor: SurfaceColors.of(context).toolbar),
                   )
                 : const SizedBox.shrink(key: ValueKey('noBtn')),
           ),

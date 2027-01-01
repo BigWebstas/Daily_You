@@ -32,6 +32,7 @@ class Setting<T> {
 class Settings {
   static const configVersion = Setting<String>("configVersion", "3");
   static const theme = Setting<String>("theme", "system");
+  static const pureBlack = Setting<bool>("pureBlack", false);
   static const syncLogs = Setting<bool>("syncLogs", false);
   static const syncImages = Setting<bool>("syncImages", false);
   static const syncVideo = Setting<bool>("syncVideo", false);
@@ -49,6 +50,7 @@ class Settings {
   static const neutralIcon = Setting<String>("neutralIcon", "😐");
   static const sadIcon = Setting<String>("sadIcon", "😕");
   static const verySadIcon = Setting<String>("verySadIcon", "😔");
+  static const customFont = Setting<String>("customFont", "");
   static const followSystemColor = Setting<bool>("followSystemColor", true);
   static const accentColor = Setting<int>("accentColor", 0xff62A0EA);
   static const dailyReminders = Setting<bool>("dailyReminders", false);
@@ -145,6 +147,7 @@ class Settings {
   static const List<Setting<Object?>> all = [
     configVersion,
     theme,
+    pureBlack,
     syncLogs,
     logSyncFolderUri,
     syncImages,
@@ -160,6 +163,7 @@ class Settings {
     neutralIcon,
     sadIcon,
     verySadIcon,
+    customFont,
     followSystemColor,
     accentColor,
     dailyReminders,
@@ -333,6 +337,7 @@ class ConfigProvider with ChangeNotifier {
     await migrateSecretToSecretStore(Settings.passwordHash);
     await loadSecretStoreConfig();
     await migrateSyncSettings();
+    await migrateAmoledTheme();
     await _pruneUnknownKeys();
   }
 
@@ -383,6 +388,14 @@ class ConfigProvider with ChangeNotifier {
     }
 
     _config[Settings.configVersion.key] = Settings.configVersion.defaultValue;
+    await writeConfig();
+  }
+
+  Future<void> migrateAmoledTheme() async {
+    if (_config[Settings.theme.key] != 'amoled') return;
+
+    _config[Settings.theme.key] = 'dark';
+    _config[Settings.pureBlack.key] = true;
     await writeConfig();
   }
 

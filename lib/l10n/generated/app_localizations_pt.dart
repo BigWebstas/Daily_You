@@ -304,6 +304,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statsWordsPerLogTitle => 'Words per Log';
 
   @override
+  String get statsWordsPerDayTitle => 'Words per Day';
+
+  @override
   String get statsLongestLogTitle => 'Longest Log';
 
   @override
@@ -445,6 +448,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get themeAmoled => 'AMOLED';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'Primeiro Dia da Semana';
 
   @override
@@ -461,6 +467,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsCustomAccentColor => 'Cor Personalizada';
+
+  @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
 
   @override
   String get settingsShowMarkdownToolbar =>
@@ -1421,6 +1436,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get storagePermissionDenied =>
       'Choosing a folder needs the storage permission.';
+
+  @override
+  String get statsYearInPixelsTitle => 'Year in Pixels';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1435,6 +1453,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get actionTakePhoto => 'Tirar uma foto';
+
+  @override
+  String get actionTakeVideo => 'Gravar vídeo';
 
   @override
   String get actionRecordAudio => 'Gravar áudio';
@@ -1599,6 +1620,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get chartGroupingYear => 'Ano';
+
+  @override
+  String get chartSmoothingLabel => 'Suavização';
 
   @override
   String streakCurrent(num count) {

@@ -35,6 +35,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:daily_you/layouts/mobile_scaffold.dart';
 import 'package:daily_you/theme_mode_provider.dart';
+import 'package:daily_you/widgets/system_navigation_bar_style.dart';
+import 'package:daily_you/utils/surface_colors.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
@@ -187,7 +189,10 @@ void callbackDispatcher() async {
 
       if (title != null && description != null) {
         await RecordMood.instance.showReminder(
-            title: title, body: description, smallIconName: 'ic_notification');
+            title: title,
+            body: description,
+            smallIconName: 'ic_notification',
+            date: WallClock.now());
       }
     }
     AppDatabase.instance.close();
@@ -403,20 +408,22 @@ class MainApp extends StatefulWidget {
   State<MainApp> createState() => _MainAppState();
 }
 
-ThemeData _buildTheme(ColorScheme colorScheme,
-    {Color? scaffoldBackgroundColor}) {
+ThemeData _buildTheme(ColorScheme colorScheme, String? fontFamily) {
   return ThemeData(
     useMaterial3: true,
-    fontFamily: Platform.isAndroid ? 'sans-serif' : null,
+    fontFamily: fontFamily ?? (Platform.isAndroid ? 'sans-serif' : null),
     materialTapTargetSize: MaterialTapTargetSize.padded,
     colorScheme: colorScheme,
     iconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
-    scaffoldBackgroundColor: scaffoldBackgroundColor,
     listTileTheme: const ListTileThemeData(
       contentPadding: EdgeInsets.symmetric(horizontal: 16),
       minVerticalPadding: 10,
     ),
     switchTheme: const SwitchThemeData(padding: EdgeInsets.zero),
+    searchBarTheme: SearchBarThemeData(
+      backgroundColor: WidgetStatePropertyAll(colorScheme.secondaryContainer),
+    ),
+    extensions: [SurfaceColors.fromScheme(colorScheme)],
   );
 }
 
@@ -425,6 +432,8 @@ class _MainAppState extends State<MainApp> {
   Widget build(BuildContext context) {
     final themeModeProvider = Provider.of<ThemeModeProvider>(context);
     final configProvider = Provider.of<ConfigProvider>(context);
+    ThemeData buildTheme(ColorScheme colorScheme) =>
+        _buildTheme(colorScheme, themeModeProvider.fontFamily);
     return DynamicColorBuilder(
         builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
       ThemeData lightTheme;
@@ -435,7 +444,7 @@ class _MainAppState extends State<MainApp> {
         // Use dynamic theme for seed color but do not inject chroma
         bool noChroma = (lightDynamic.primary.r == lightDynamic.primary.b) &&
             (lightDynamic.primary.b == lightDynamic.primary.g);
-        lightTheme = _buildTheme(ColorScheme.fromSeed(
+        lightTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: lightDynamic.primary,
             primaryContainer: lightDynamic.primaryContainer,
             onPrimaryContainer: lightDynamic.onPrimaryContainer,
@@ -444,7 +453,7 @@ class _MainAppState extends State<MainApp> {
                 : DynamicSchemeVariant.tonalSpot,
             brightness: Brightness.light));
       } else {
-        lightTheme = _buildTheme(ColorScheme.fromSeed(
+        lightTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: themeModeProvider.accentColor,
             brightness: Brightness.light));
       }
@@ -454,7 +463,7 @@ class _MainAppState extends State<MainApp> {
         // Use dynamic theme for seed color but do not inject chroma
         bool noChroma = (darkDynamic.primary.r == darkDynamic.primary.b) &&
             (darkDynamic.primary.b == darkDynamic.primary.g);
-        darkTheme = _buildTheme(ColorScheme.fromSeed(
+        darkTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: darkDynamic.primary,
             primaryContainer: darkDynamic.primaryContainer,
             onPrimaryContainer: darkDynamic.onPrimaryContainer,
@@ -463,35 +472,14 @@ class _MainAppState extends State<MainApp> {
                 : DynamicSchemeVariant.tonalSpot,
             brightness: Brightness.dark));
       } else {
-        darkTheme = _buildTheme(ColorScheme.fromSeed(
+        darkTheme = buildTheme(ColorScheme.fromSeed(
             seedColor: themeModeProvider.accentColor,
             brightness: Brightness.dark));
       }
 
-      // amoled override
-      if (ConfigProvider.instance.get(Settings.theme) == 'amoled') {
-        darkTheme = _buildTheme(
-            ColorScheme.fromSeed(
-              seedColor: themeModeProvider.accentColor,
-              brightness: Brightness.dark,
-              surfaceContainerLowest: Colors.black,
-              surfaceContainerLow: Colors.black,
-              surfaceContainerHighest: Colors.black,
-              surfaceContainerHigh: Colors.black,
-              surfaceBright: Colors.black,
-              surfaceDim: Colors.black,
-              surface: Colors.black,
-              surfaceContainer: Colors.black,
-              onSurface: Colors.white,
-              surfaceTint: Colors.black,
-              primaryContainer: Colors.black,
-              secondaryContainer: Colors.black,
-              tertiaryContainer: Colors.black,
-              inverseSurface: Colors.black,
-              inversePrimary: Colors.black,
-              scrim: Colors.black,
-            ),
-            scaffoldBackgroundColor: Colors.black);
+      if (ConfigProvider.instance.get(Settings.pureBlack)) {
+        darkTheme = pureBlackOverrides(
+            buildTheme(pureBlackScheme(darkTheme.colorScheme)));
       }
 
       return StatsFl(
@@ -531,6 +519,8 @@ class _MainAppState extends State<MainApp> {
 
                   return const Locale('en');
                 },
+                builder: (context, child) =>
+                    SystemNavigationBarStyle(child: child!),
                 theme: lightTheme,
                 darkTheme: darkTheme,
                 home: LaunchPage(nextPage: MobileScaffold()))),

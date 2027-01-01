@@ -5,12 +5,11 @@
 import 'dart:io';
 
 import 'package:daily_you/l10n/generated/app_localizations.dart';
-import 'package:daily_you/models/attachment.dart';
 import 'package:daily_you/models/entry.dart';
 import 'package:daily_you/storage/local_file_store.dart';
 import 'package:daily_you/storage/storage_picker.dart';
 import 'package:daily_you/time_manager.dart';
-import 'package:daily_you/utils/exports/export_attachment_picker.dart';
+import 'package:daily_you/utils/exports/export_inclusion_picker.dart';
 import 'package:daily_you/utils/exports/export_registry.dart';
 import 'package:daily_you/utils/exports/export_snapshot.dart';
 import 'package:daily_you/utils/operation_outcome.dart';
@@ -21,8 +20,8 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
-typedef ExportAttachmentTypePicker = Future<Set<AttachmentType>?> Function(
-    BuildContext context);
+typedef ExportInclusionPicker = Future<ExportInclusion?>
+    Function(BuildContext context, {required bool offerDateRange});
 
 typedef ExportDirectoryPicker = Future<PickedDirectory?> Function();
 
@@ -38,14 +37,15 @@ Future<OperationOutcome> runExport(
   required ExportFormatOption option,
   List<Entry>? entries,
   ExportDestination destination = ExportDestination.folder,
-  ExportAttachmentTypePicker pickAttachmentTypes = pickExportAttachmentTypes,
+  ExportInclusionPicker pickInclusion = pickExportInclusion,
   ExportDirectoryPicker pickDirectory = StoragePicker.pickDirectory,
 }) async {
   final localizations = AppLocalizations.of(context)!;
   final locale = TimeManager.currentLocale(context);
 
-  final includedTypes = await pickAttachmentTypes(context);
-  if (includedTypes == null) return const OperationOutcome.cancelled();
+  final inclusion =
+      await pickInclusion(context, offerDateRange: entries == null);
+  if (inclusion == null) return const OperationOutcome.cancelled();
 
   updateStatus("(1/2) 0%");
 
@@ -70,8 +70,8 @@ Future<OperationOutcome> runExport(
     final snapshot = await buildExportSnapshot(
         localizations: localizations,
         locale: locale,
-        includedTypes: includedTypes,
-        entries: entries,
+        includedTypes: inclusion.attachmentTypes,
+        entries: entries ?? inclusion.entries,
         onProgress: (fraction) =>
             updateStatus("(1/2) ${(fraction * 100).round()}%"));
     final attachmentSources =

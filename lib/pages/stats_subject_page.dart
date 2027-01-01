@@ -34,6 +34,7 @@ import 'package:daily_you/utils/count_format.dart';
 import 'package:daily_you/utils/tag_visuals.dart';
 import 'package:daily_you/widgets/value_by_day_chart.dart';
 import 'package:daily_you/widgets/value_over_time_chart.dart';
+import 'package:daily_you/widgets/year_in_pixels_tile.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:daily_you/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -90,7 +91,8 @@ class _StatsSubjectPageState extends State<StatsSubjectPage> {
           SliverToBoxAdapter(
             child: ContentWidthLimit(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 32),
+                padding: EdgeInsets.fromLTRB(
+                    8, 0, 8, 32 + MediaQuery.paddingOf(context).bottom),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -225,6 +227,7 @@ class _StatsSubjectPageState extends State<StatsSubjectPage> {
             size: 24,
           ),
         ),
+        YearInPixelsTile(entries: inputs.allEntries, today: inputs.today),
       ],
     );
   }

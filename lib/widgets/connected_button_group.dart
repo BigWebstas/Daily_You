@@ -2,17 +2,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Additional terms under GPLv3 section 7 apply; see ADDITIONAL_TERMS.md.
 
+import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 import 'package:material_ui/material_ui.dart';
 
 const double _kFullRadius = 50.0;
 const double _kInnerRadius = 8.0;
+const double _kDenseRadius = 4.0;
 const double _kHPad = 16.0;
 const double _kVPad = 10.0;
 const double _kMinButtonWidth = _kFullRadius + _kInnerRadius + 4.0;
 const double _kIconMinButtonWidth = 88.0;
 const double _kIconVPad = 14.0;
 const double _kIconSize = 28.0;
+const double _kDenseIconSize = 24.0;
 const Duration _kAnimDuration = Duration(milliseconds: 200);
 
 class _DynamicPillBorder extends ShapeBorder {
@@ -98,6 +101,7 @@ ShapeBorder _computeBorder({
   required int count,
   required double selFrac,
   required bool isRtl,
+  required bool dense,
 }) {
   final bool isFirst = index == 0;
   final bool isLast = index == count - 1;
@@ -106,17 +110,34 @@ ShapeBorder _computeBorder({
   final bool fullLeft = isRtl ? isLast : isFirst;
   final bool fullRight = isRtl ? isFirst : isLast;
 
-  final double leftR = fullLeft
-      ? _kFullRadius
-      : lerpDouble(_kInnerRadius, _kFullRadius, clamped)!;
-  final double rightR = fullRight
-      ? _kFullRadius
-      : lerpDouble(_kInnerRadius, _kFullRadius, clamped)!;
+  final double outerRadius = dense ? _kDenseRadius : _kFullRadius;
+  final double innerRadius = dense ? _kDenseRadius : _kInnerRadius;
+  final double leftR =
+      lerpDouble(fullLeft ? outerRadius : innerRadius, _kFullRadius, clamped)!;
+  final double rightR =
+      lerpDouble(fullRight ? outerRadius : innerRadius, _kFullRadius, clamped)!;
 
   return _DynamicPillBorder(leftRadius: leftR, rightRadius: rightR);
 }
 
 class ConnectedButtonGroup extends StatefulWidget {
+  static double widthOf(BuildContext context, List<String> labels) {
+    final style = Theme.of(context).textTheme.labelLarge;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final textDirection = Directionality.of(context);
+    var width = 0.0;
+    for (final label in labels) {
+      final painter = TextPainter(
+        text: TextSpan(text: label, style: style),
+        textScaler: textScaler,
+        textDirection: textDirection,
+      )..layout();
+      width += math.max(_kMinButtonWidth, painter.width + 2 * _kHPad) + 2;
+      painter.dispose();
+    }
+    return width - 2;
+  }
+
   final List<String> labels;
   final List<IconData>? icons;
   final int selectedIndex;
@@ -124,6 +145,7 @@ class ConnectedButtonGroup extends StatefulWidget {
   final MainAxisAlignment mainAxisAlignment;
   final Color? restingColor;
   final bool expanded;
+  final bool dense;
 
   const ConnectedButtonGroup({
     super.key,
@@ -134,6 +156,7 @@ class ConnectedButtonGroup extends StatefulWidget {
     this.mainAxisAlignment = MainAxisAlignment.center,
     this.restingColor,
     this.expanded = false,
+    this.dense = false,
   });
 
   @override
@@ -189,7 +212,10 @@ class _ConnectedButtonGroupState extends State<ConnectedButtonGroup> {
       widget.labels.length,
       (index) => Padding(
         key: _buttonKeys[index],
-        padding: const EdgeInsets.symmetric(horizontal: 1.0),
+        padding: EdgeInsetsDirectional.only(
+          start: index == 0 ? 0 : 1,
+          end: index == widget.labels.length - 1 ? 0 : 1,
+        ),
         child: _ConnectedButton(
           label: widget.labels[index],
           icon: widget.icons?[index],
@@ -198,6 +224,7 @@ class _ConnectedButtonGroupState extends State<ConnectedButtonGroup> {
           selectedIndex: widget.selectedIndex,
           onTap: () => widget.onSelectionChanged(index),
           restingColor: widget.restingColor,
+          dense: widget.dense,
         ),
       ),
     );
@@ -241,6 +268,7 @@ class _ConnectedButton extends StatelessWidget {
   final int count;
   final int selectedIndex;
   final VoidCallback onTap;
+  final bool dense;
 
   const _ConnectedButton({
     required this.label,
@@ -250,6 +278,7 @@ class _ConnectedButton extends StatelessWidget {
     required this.count,
     required this.selectedIndex,
     required this.onTap,
+    required this.dense,
   });
 
   @override
@@ -268,6 +297,7 @@ class _ConnectedButton extends StatelessWidget {
           count: count,
           selFrac: selFrac,
           isRtl: isRtl,
+          dense: dense,
         );
 
         final Color bgColor = Color.lerp(
@@ -282,45 +312,52 @@ class _ConnectedButton extends StatelessWidget {
           selFrac.clamp(0.0, 1.0),
         )!;
 
-        return ConstrainedBox(
-          constraints: BoxConstraints(
-              minWidth: icon == null ? _kMinButtonWidth : _kIconMinButtonWidth),
-          child: Material(
-            animationDuration: Duration.zero,
-            color: bgColor,
-            shape: shape,
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              customBorder: shape,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: _kHPad,
-                  vertical: icon == null ? _kVPad : _kIconVPad,
-                ),
-                child: Center(
-                  child: icon == null
-                      ? Text(
-                          label,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(color: fgColor),
-                        )
-                      : Column(
-                          mainAxisSize: MainAxisSize.min,
-                          spacing: 4,
-                          children: [
-                            Icon(icon, size: _kIconSize, color: fgColor),
-                            Text(
-                              label,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(color: fgColor),
-                            ),
-                          ],
-                        ),
+        return Semantics(
+          button: true,
+          selected: isSelected,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+                minWidth:
+                    icon == null ? _kMinButtonWidth : _kIconMinButtonWidth),
+            child: Material(
+              animationDuration: Duration.zero,
+              color: bgColor,
+              shape: shape,
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onTap,
+                customBorder: shape,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: _kHPad,
+                    vertical: icon == null || dense ? _kVPad : _kIconVPad,
+                  ),
+                  child: Center(
+                    child: icon == null
+                        ? Text(
+                            label,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(color: fgColor),
+                          )
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 4,
+                            children: [
+                              Icon(icon,
+                                  size: dense ? _kDenseIconSize : _kIconSize,
+                                  color: fgColor),
+                              Text(
+                                label,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(color: fgColor),
+                              ),
+                            ],
+                          ),
+                  ),
                 ),
               ),
             ),

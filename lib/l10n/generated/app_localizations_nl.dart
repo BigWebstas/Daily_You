@@ -304,6 +304,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get statsWordsPerLogTitle => 'Words per Log';
 
   @override
+  String get statsWordsPerDayTitle => 'Words per Day';
+
+  @override
   String get statsLongestLogTitle => 'Longest Log';
 
   @override
@@ -447,6 +450,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get themeAmoled => 'AMOLED';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'Eerste dag van de week';
 
   @override
@@ -464,6 +470,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsCustomAccentColor => 'Eigen accentkleur';
+
+  @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
 
   @override
   String get settingsShowMarkdownToolbar => 'Toon Markdown werkbalk';
@@ -1425,4 +1440,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get storagePermissionDenied =>
       'Choosing a folder needs the storage permission.';
+
+  @override
+  String get statsYearInPixelsTitle => 'Year in Pixels';
 }

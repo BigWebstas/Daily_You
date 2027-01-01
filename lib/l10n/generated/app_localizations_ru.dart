@@ -191,7 +191,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String chartOverTimeTitle(Object tag) {
-    return '$tag с течением времени';
+    return '$tag по времени';
   }
 
   @override
@@ -262,7 +262,9 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Day Streak',
+      other: 'дней подряд',
+      few: 'дня подряд',
+      one: 'день подряд',
     );
     return '$_temp0';
   }
@@ -301,16 +303,19 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get statsLongestStreakTitle => 'Дней подряд';
+  String get statsLongestStreakTitle => 'Максимум дней';
 
   @override
-  String get statsWritingTitle => 'Информация о письме';
+  String get statsWritingTitle => 'Журналирование';
 
   @override
   String get statsWordsPerLogTitle => 'Слов за запись';
 
   @override
-  String get statsLongestLogTitle => 'Самая длинная запись';
+  String get statsWordsPerDayTitle => 'Words per Day';
+
+  @override
+  String get statsLongestLogTitle => 'Наибольшая запись';
 
   @override
   String statsMostActiveTitle(int count) {
@@ -450,6 +455,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeAmoled => 'AMOLED';
 
   @override
+  String get settingsPureBlack => 'Pure black dark mode';
+
+  @override
   String get settingsFirstDayOfWeek => 'Первый день недели';
 
   @override
@@ -467,6 +475,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsCustomAccentColor => 'Пользовательский акцентный цвет';
+
+  @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get settingsAddFont => 'Add font';
+
+  @override
+  String get settingsFontInvalid => 'This file could not be used as a font.';
 
   @override
   String get settingsShowMarkdownToolbar =>
@@ -488,7 +505,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get moodUnpleasant => 'Неприятный';
 
   @override
-  String get moodNeutral => 'Средний';
+  String get moodNeutral => 'Нейтральное';
 
   @override
   String get moodPleasant => 'Приятный';
@@ -958,7 +975,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get syncErrorDescription =>
-      'Синхронизация с выбранной папкой не успешна';
+      'Не удалось синхронизировать с внешним местоположением!';
 
   @override
   String get backupErrorDescription => 'Не удалось создать резервную копию!';
@@ -1431,4 +1448,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get storagePermissionDenied =>
       'Choosing a folder needs the storage permission.';
+
+  @override
+  String get statsYearInPixelsTitle => 'Year in Pixels';
 }

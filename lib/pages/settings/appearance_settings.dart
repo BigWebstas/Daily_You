@@ -8,10 +8,12 @@ import 'package:daily_you/theme_mode_provider.dart';
 import 'package:daily_you/time_manager.dart';
 import 'package:daily_you/widgets/app_dialog.dart';
 import 'package:daily_you/widgets/color_picker_dialog.dart';
+import 'package:daily_you/widgets/font_setting.dart';
 import 'package:daily_you/widgets/mood_scale_setting.dart';
 import 'package:daily_you/widgets/segmented_group.dart';
 import 'package:daily_you/widgets/settings_page_scaffold.dart';
 import 'package:daily_you/widgets/settings_rows.dart';
+import 'package:daily_you/widgets/theme_mode_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -44,17 +46,12 @@ class AppearanceSettings extends StatelessWidget {
       children: [
         SegmentedGroup(children: [
           const MoodScaleSetting(),
-          SettingsChoiceRow<String>(
-            icon: Icons.brightness_6_rounded,
-            title: l10n.settingsTheme,
-            value: configProvider.get(Settings.theme),
-            options: {
-              "system": l10n.themeSystem,
-              "dark": l10n.themeDark,
-              "light": l10n.themeLight,
-              "amoled": l10n.themeAmoled,
-            },
-            onChanged: themeProvider.setTheme,
+          const ThemeModePicker(inRow: true),
+          SettingsToggleRow(
+            icon: Icons.contrast_rounded,
+            title: l10n.settingsPureBlack,
+            value: configProvider.get(Settings.pureBlack),
+            onChanged: (value) => configProvider.set(Settings.pureBlack, value),
           ),
           SettingsToggleRow(
             icon: Icons.palette_rounded,
@@ -71,6 +68,7 @@ class AppearanceSettings extends StatelessWidget {
               title: l10n.settingsCustomAccentColor,
               onTap: () => _showAccentColorPopup(context, themeProvider),
             ),
+          const FontSetting(),
         ]),
         SegmentedGroup(children: [
           SettingsChoiceRow<String>(
